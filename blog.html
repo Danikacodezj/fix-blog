@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LOOP | Space Information</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: black;
+  color: #e6f0ff;
+  overflow-x: hidden;
+}
+
+/* STAR CANVAS BACKGROUND */
+#space {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+
+/* subtle glow overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top, rgba(0,255,255,0.08), transparent 60%),
+              radial-gradient(circle at bottom, rgba(120,0,255,0.08), transparent 60%);
+  z-index: -1;
+}
+
+/* PAGE CONTAINER */
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 30px;
+}
+
+/* SECTION ROW */
+.section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 40px;
+  background: rgba(255,255,255,0.04);
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(4px);
+}
+
+/* SMALL IMAGE */
+.section img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+/* TEXT */
+.section p {
+  margin: 0;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+h1 {
+  text-align: center;
+  margin: 30px 0;
+  font-size: 36px;
+  letter-spacing: 2px;
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 10px;
+  font-size: 12px;
+  border: 1px solid #4de1ff;
+  border-radius: 20px;
+  color: #4de1ff;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="space"></canvas>
+<div class="overlay"></div>
+
+<h1>LOOP SPACE ARCHIVE</h1>
+
+<div class="container">
+
+  <div class="section">
+    <img src="europa.png" alt="Europa">
+    <div>
+      <p><b>Europa (Jupiter’s Moon)</b><br>
+      A hidden ocean world beneath ice. One of the strongest candidates for extraterrestrial life.</p>
+      <span class="tag">Ocean World</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <img src="mars.jpg" alt="Mars">
+    <div>
+      <p><b>Mars</b><br>
+      Evidence of ancient rivers suggests it may have once supported life.</p>
+      <span class="tag">Terrestrial Planet</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <img src="titan.jpg" alt="Titan">
+    <div>
+      <p><b>Titan</b><br>
+      A moon with lakes of methane and a thick atmosphere that behaves like early Earth.</p>
+      <span class="tag">Atmospheric Chemistry</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <img src="trappist.jpg" alt="TRAPPIST-1e">
+    <div>
+      <p><b>TRAPPIST-1e</b><br>
+      An Earth-sized exoplanet in the habitable zone of its star.</p>
+      <span class="tag">Exoplanet</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const canvas = document.getElementById("space");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for (let i = 0; i < 120; i++) {
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.5,
+    speed: Math.random() * 0.3 + 0.05
+  });
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = "white";
+
+  for (let s of stars) {
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+
+    s.y += s.speed;
+
+    if (s.y > canvas.height) {
+      s.y = 0;
+      s.x = Math.random() * canvas.width;
+    }
+  }
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
